@@ -268,11 +268,11 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .fr .fi{position:relative;width:100%;aspect-ratio:1920/var(--h);--u:calc(100cqw / 1920)}
 .fr .a{position:absolute;white-space:nowrap;letter-spacing:0}
 .fr .bgimg{inset:0;width:100%;height:100%;display:block}
-.fr .pill{border-radius:999px;box-sizing:border-box;text-align:center}
+.fr .pill{border-radius:999px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4.5);padding-top:calc(var(--u)*31)}
 .fr .pill.out{border:calc(var(--u)*3) solid #ABE225;background:#fff}
 .fr .pill.fill{background:#ABE225}
-.fr .pt{position:absolute;left:0;right:0;font-weight:700;white-space:nowrap}
-.fr .pill.out .pt{margin-top:calc(var(--u)*-3)}
+.fr .pt{position:static;font-weight:700;white-space:nowrap}
+
 .fr .arw svg{width:100%;height:100%;display:block;overflow:visible}
 .fr .tag{background:#ABE225;color:#fff;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:calc(var(--u)*20)}
 .fr .photo{border-radius:calc(var(--u)*30);overflow:hidden}
@@ -312,15 +312,15 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 <div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*198.0);font-size:calc(var(--u)*40);line-height:calc(var(--u)*48);font-weight:700;">화면에 맞추던 운동에서, 운동에 맞추는 화면으로</div>
 <div class="a " style="left:calc(var(--u)*274);top:calc(var(--u)*314.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080;">기존의 한계</div>
 <div class="a " style="left:calc(var(--u)*1083);top:calc(var(--u)*314.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080;">개선 방향</div>
-<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*385);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="top:calc(var(--u)*26.5);font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">고정된 화면 위치</div><div class="pt" style="top:calc(var(--u)*69.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">TV 위치가 고정되어 운동 공간이 제한됩니다.</div></div>
+<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*385);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">고정된 화면 위치</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">TV 위치가 고정되어 운동 공간이 제한됩니다.</div></div>
 <div class="a arw" style="left:calc(var(--u)*942);top:calc(var(--u)*433);width:calc(var(--u)*42);height:calc(var(--u)*16);"><svg viewBox="0 0 42 16" fill="none" stroke="#ABE225" stroke-width="2"><path d="M0 8h40M33 1.5 40 8l-7 6.5"/></svg></div>
-<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*385);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="top:calc(var(--u)*26.5);font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">이동과 회전이 가능한 화면</div><div class="pt" style="top:calc(var(--u)*69.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">운동 환경에 맞춰 화면을 조절합니다.</div></div>
-<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*569);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="top:calc(var(--u)*26.5);font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">정해진 정보 배치</div><div class="pt" style="top:calc(var(--u)*69.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">순서·시간을 내 상황에 맞게 바꾸기 어렵습니다.</div></div>
+<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*385);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">이동과 회전이 가능한 화면</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">운동 환경에 맞춰 화면을 조절합니다.</div></div>
+<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*569);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">정해진 정보 배치</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">순서·시간을 내 상황에 맞게 바꾸기 어렵습니다.</div></div>
 <div class="a arw" style="left:calc(var(--u)*942);top:calc(var(--u)*617);width:calc(var(--u)*42);height:calc(var(--u)*16);"><svg viewBox="0 0 42 16" fill="none" stroke="#ABE225" stroke-width="2"><path d="M0 8h40M33 1.5 40 8l-7 6.5"/></svg></div>
-<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*569);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="top:calc(var(--u)*26.5);font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">루틴을 직접 조립한다</div><div class="pt" style="top:calc(var(--u)*69.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">블록처럼 골라 쌓고, 위치와 크기를 자유롭게 조절합니다.</div></div>
-<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*753);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="top:calc(var(--u)*26.5);font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">운동 중 조작의 불편함</div><div class="pt" style="top:calc(var(--u)*69.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">운동을 멈추고 화면에 다가가야 합니다.</div></div>
+<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*569);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">루틴을 직접 조립한다</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">블록처럼 골라 쌓고, 위치와 크기를 자유롭게 조절합니다.</div></div>
+<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*753);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">운동 중 조작의 불편함</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">운동을 멈추고 화면에 다가가야 합니다.</div></div>
 <div class="a arw" style="left:calc(var(--u)*942);top:calc(var(--u)*801);width:calc(var(--u)*42);height:calc(var(--u)*16);"><svg viewBox="0 0 42 16" fill="none" stroke="#ABE225" stroke-width="2"><path d="M0 8h40M33 1.5 40 8l-7 6.5"/></svg></div>
-<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*753);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="top:calc(var(--u)*26.5);font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">어디서든 쉽게 조작한다</div><div class="pt" style="top:calc(var(--u)*69.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">큰 카드 UI와 모바일에서 운동을 간편하게 제어합니다.</div></div>
+<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*753);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">어디서든 쉽게 조작한다</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">큰 카드 UI와 모바일에서 운동을 간편하게 제어합니다.</div></div>
 </div></section>
 
 <!-- User Persona (1920×1620) -->
@@ -469,8 +469,8 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 <div class="a " style="left:calc(var(--u)*209);top:calc(var(--u)*662.3);font-size:calc(var(--u)*24);line-height:calc(var(--u)*45);font-weight:400;color:#808080;">실제로 구동되는 StanbyME GUI와 운동의 전체 과<br>정을 담았습니다. 운동 선택, 화면 배치, 화면 회전, 모<br>바일 제어, 운동 완료까지의 흐름을 순서대로 확인할<br>수 있습니다.</div>
 <div class="a " style="left:calc(var(--u)*1076);top:calc(var(--u)*1703.9);font-size:calc(var(--u)*42);line-height:calc(var(--u)*50);font-weight:600;">스탠바이미 세로 화면</div>
 <div class="a " style="left:calc(var(--u)*1076);top:calc(var(--u)*1800.3);font-size:calc(var(--u)*24);line-height:calc(var(--u)*45);font-weight:400;color:#808080;">세로 화면은 좁은 공간이나 바닥에서 하는 운동을 위<br>한 구성입니다. StanbyME를 세로로 돌리면 블록이<br>화면 비율에 맞춰 자동으로 다시 배치되어 쌓입니다.<br>조작 버튼은 화면 아래쪽에 모아, 앉거나 누운 자세에<br>서도 손을 뻗어 쉽게 누를 수 있도록 하였습니다.</div>
-<div class="a scr" style="left:calc(var(--u)*819);top:calc(var(--u)*441);width:calc(var(--u)*935);height:calc(var(--u)*530);"><iframe id="guiL" src="gui.html" title="StanbyME 가로 화면"></iframe></div>
-<div class="a scr" style="left:calc(var(--u)*322);top:calc(var(--u)*1157);width:calc(var(--u)*519);height:calc(var(--u)*918);"><iframe id="guiP" src="gui.html" title="StanbyME 세로 화면"></iframe></div>
+<div class="a scr" style="left:calc(var(--u)*819);top:calc(var(--u)*441);width:calc(var(--u)*935);height:calc(var(--u)*530);"><iframe id="guiL" src="stanbyme_gui.html" title="StanbyME 가로 화면"></iframe></div>
+<div class="a scr" style="left:calc(var(--u)*322);top:calc(var(--u)*1157);width:calc(var(--u)*519);height:calc(var(--u)*918);"><iframe id="guiP" src="stanbyme_gui.html" title="StanbyME 세로 화면"></iframe></div>
 </div></section>
 
 <!-- 마무리 -->
