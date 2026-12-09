@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>modu — Logo animation</title>
+<style>
+  :root {
+    --bg: #000000;
+    --ivory: #F2F2EC;
+  }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* 1920×1080 기준 화면, 브라우저 크기에 맞춰 비율 유지 */
+  .stage svg {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+  }
+  .block {
+    fill: var(--ivory);
+    /* 겹칠 때만 보이는 바깥쪽 검은 이음선. 채움 아래에 그려져 최종 로고 크기는 그대로 */
+    stroke: var(--bg);
+    stroke-width: 5;
+    stroke-linejoin: miter;
+    paint-order: stroke fill;
+  }
+  /* 확인용 Replay 버튼 — 실제 쇼잉 적용 시 이 버튼과 관련 스크립트만 제거 */
+  .replay {
+    position: fixed;
+    right: 32px;
+    bottom: 28px;
+    padding: 10px 18px;
+    background: transparent;
+    color: var(--ivory);
+    border: 1px solid rgba(242, 242, 236, 0.35);
+    border-radius: 0;
+    font: 500 13px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, color .2s;
+  }
+  .replay:hover {
+    background: var(--ivory);
+    color: var(--bg);
+    border-color: var(--ivory);
+  }
+  .replay{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg id="logo" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet"
+       xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision"
+       role="img" aria-label="modu">
+    <g id="blocks"></g>
+  </svg>
+</div>
+
+<button class="replay" id="replay" type="button">Replay</button>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* ---------- 원본 로고 그리드 (1920×1080 기준 측정값) ---------- */
+  const CELL = 137;          // 블록 크기
+  const H = CELL / 2;
+  // 원본 이미지에서 측정한 각 열·행의 블록 중심 좌표 (글자 간격·내부 간격 그대로)
+  const COL_CX = {
+    M: [272, 413, 554.5, 695.5],
+    O: [870, 1012.5],
+    D: [1187.5, 1330],
+    U: [1505, 1647.5],
+  };
+  const ROW_CY = [398.5, 540, 681.5];
+
+  /* 4분원: 직각 모서리가 오른쪽 아래(br)인 형태를 기본으로, 회전으로 나머지 방향을 만든다
+     br = 0°, bl = 90°, tl = 180°, tr = 270° */
+  const QUARTER = `M ${H} ${H} L ${-H} ${H} A ${CELL} ${CELL} 0 0 1 ${H} ${-H} Z`;
+  const SQUARE  = `M ${-H} ${-H} H ${H} V ${H} H ${-H} Z`;
+  const BASE = { sq: 0, br: 0, bl: 90, tl: 180, tr: 270 };
+
+  /* [글자, 열, 행, 형태, 시작 회전, 중간 회전]
+     회전값은 최종 방향 기준의 오프셋(도). 마지막에는 모두 0으로 정렬된다. */
+  const DATA = [
+    // M
+    ['M', 0, 0, 'br',  180,   90],
+    ['M', 1, 0, 'bl',  -90, -180],
+    ['M', 2, 0, 'br',   90,  -90],
+    ['M', 3, 0, 'bl',  180,   90],
+    ['M', 0, 1, 'sq',    0,   45],
+    ['M', 1, 1, 'tr',   90,  180],
+    ['M', 2, 1, 'tl',  -90, -180],
+    ['M', 3, 1, 'sq',   45,   90],
+    ['M', 0, 2, 'sq',   45,   90],
+    ['M', 3, 2, 'sq',    0,  -45],
+    // O
+    ['O', 0, 0, 'br',  -90,   90],
+    ['O', 1, 0, 'bl',  180,  270],
+    ['O', 0, 1, 'sq',   45,  -45],
+    ['O', 1, 1, 'sq',    0,  135],
+    ['O', 0, 2, 'tr', -180,  -90],
+    ['O', 1, 2, 'tl',   90,  -90],
+    // D
+    ['D', 0, 0, 'sq',    0,  -90],
+    ['D', 1, 0, 'bl',  -90,   90],
+    ['D', 0, 1, 'sq',  -45,   45],
+    ['D', 1, 1, 'sq',   45,  180],
+    ['D', 0, 2, 'sq',    0,   45],
+    ['D', 1, 2, 'tl',  180,   90],
+    // U
+    ['U', 0, 0, 'sq',    0,  -45],
+    ['U', 1, 0, 'sq',   45,   90],
+    ['U', 0, 1, 'sq',    0,   90],
+    ['U', 1, 1, 'sq',  -45,   45],
+    ['U', 0, 2, 'tr',   90,  -90],
+    ['U', 1, 2, 'tl',  -90,   90],
+  ];
+
+  const LETTER_COL = { M: 0, O: 4, D: 6, U: 8 };
+
+  /* 결정적 의사난수 — 매번 같은 리듬으로 재생 */
+  function rand(i, salt) {
+    const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  const easeInOutCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeInOutQuart = t => t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+  const clamp01 = t => Math.min(1, Math.max(0, t));
+
+  /* ---------- 블록 생성 ---------- */
+  const group = document.getElementById('blocks');
+  const blocks = DATA.map((d, i) => {
+    const [letter, col, row, shape, a0, a1] = d;
+    const cx = COL_CX[letter][col];
+    const cy = ROW_CY[row];
+
+    const g = document.createElementNS(NS, 'g');
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', shape === 'sq' ? SQUARE : QUARTER);
+    p.setAttribute('class', 'block');
+    g.appendChild(p);
+    group.appendChild(g);
+
+    // 왼쪽 위 → 오른쪽 아래로 흐르는 대각선 순서 + 블록별 미세한 차이
+    const order = LETTER_COL[letter] + col + row * 0.5;
+
+    // 1단계 (0.5s~2.0s): 추상 상태 → 중간 형태
+    const s1 = 0.5 + order * 0.06 + rand(i, 1) * 0.08;
+    const e1 = Math.min(2.0, s1 + 0.6 + rand(i, 2) * 0.2);
+
+    // 2단계 (~2.0s~2.8s): 중간 형태 → 최종 정렬
+    const s2 = 1.9 + order * 0.025 + rand(i, 3) * 0.08;
+    const e2 = Math.min(2.8, s2 + 0.5 + rand(i, 4) * 0.07);
+
+    return { g, cx, cy, base: BASE[shape], a0, a1, s1, e1, s2, e2 };
+  });
+
+  function angleAt(b, t) {
+    if (t <= b.s1) return b.a0;
+    if (t < b.e1)  return b.a0 + (b.a1 - b.a0) * easeInOutCubic(clamp01((t - b.s1) / (b.e1 - b.s1)));
+    if (t <= b.s2) return b.a1;
+    if (t < b.e2)  return b.a1 * (1 - easeInOutQuart(clamp01((t - b.s2) / (b.e2 - b.s2))));
+    return 0;
+  }
+
+  function render(t) {
+    for (const b of blocks) {
+      const a = b.base + angleAt(b, t);
+      b.g.setAttribute('transform',
+        `translate(${b.cx} ${b.cy}) rotate(${a.toFixed(3)})`);
+    }
+  }
+
+  /* ---------- 재생 ---------- */
+  const END = 2.8;   // 2.8s에 로고 완성, 이후 정지 상태로 유지
+  let raf = null;
+  let startTime = 0;
+
+  function frame(now) {
+    const t = (now - startTime) / 1000;
+    if (t >= END) {
+      render(END);          // 정확한 최종 방향으로 고정하고 종료
+      raf = null;
+      return;
+    }
+    render(t);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function play() {
+    if (raf) cancelAnimationFrame(raf);
+    render(0);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      render(END);
+      return;
+    }
+    startTime = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  render(0);
+  if (document.readyState === 'complete') play();
+  else window.addEventListener('load', play);
+
+  /* Replay — 쇼잉 적용 시 제거 */
+  document.getElementById('replay').addEventListener('click', play);
+  window.addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') play(); });
+
+  // 외부에서 다시 재생할 수 있도록 노출 (쇼잉 연동용)
+  window.moduLogo = { play };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>modu — Construction guide</title>
+<style>
+  :root {
+    --bg: #000000;
+    --logo: #4C4C4C;   /* 가이드용 회색 로고 */
+    --line: #D9D9D9;   /* 가이드 선 */
+    --ivory: #F2F2EC;
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  .stage { position: fixed; inset: 0; }
+  .stage svg { width: 100vw; height: 100vh; display: block; }
+
+  .block { fill: var(--logo); }
+  .guide {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.5;
+    stroke-linecap: butt;
+  }
+
+  /* 확인용 Replay 버튼 — 실제 쇼잉 적용 시 제거 */
+  .replay {
+    position: fixed; right: 32px; bottom: 28px;
+    padding: 10px 18px; background: transparent; color: var(--ivory);
+    border: 1px solid rgba(242,242,236,.35); border-radius: 0;
+    font: 500 13px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .replay:hover { background: var(--ivory); color: var(--bg); border-color: var(--ivory); }
+  .replay{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet"
+       xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision"
+       role="img" aria-label="modu construction guide">
+    <g id="blocks"></g>
+    <g id="guides"></g>
+  </svg>
+</div>
+
+<button class="replay" id="replay" type="button">Replay</button>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 1920, HGT = 1080;
+
+  /* ---------- 로고 (로고 애니메이션 파일과 같은 좌표) ---------- */
+  const CELL = 137, H = CELL / 2;
+  const COL_CX = {
+    M: [272, 413, 554.5, 695.5],
+    O: [870, 1012.5],
+    D: [1187.5, 1330],
+    U: [1505, 1647.5],
+  };
+  const ROW_CY = [398.5, 540, 681.5];
+  const QUARTER = `M ${H} ${H} L ${-H} ${H} A ${CELL} ${CELL} 0 0 1 ${H} ${-H} Z`;
+  const SQUARE  = `M ${-H} ${-H} H ${H} V ${H} H ${-H} Z`;
+  const BASE = { sq: 0, br: 0, bl: 90, tl: 180, tr: 270 };
+  const LOGO = [
+    ['M',0,0,'br'],['M',1,0,'bl'],['M',2,0,'br'],['M',3,0,'bl'],
+    ['M',0,1,'sq'],['M',1,1,'tr'],['M',2,1,'tl'],['M',3,1,'sq'],
+    ['M',0,2,'sq'],['M',3,2,'sq'],
+    ['O',0,0,'br'],['O',1,0,'bl'],['O',0,1,'sq'],['O',1,1,'sq'],['O',0,2,'tr'],['O',1,2,'tl'],
+    ['D',0,0,'sq'],['D',1,0,'bl'],['D',0,1,'sq'],['D',1,1,'sq'],['D',0,2,'sq'],['D',1,2,'tl'],
+    ['U',0,0,'sq'],['U',1,0,'sq'],['U',0,1,'sq'],['U',1,1,'sq'],['U',0,2,'tr'],['U',1,2,'tl'],
+  ];
+  const blockLayer = document.getElementById('blocks');
+  LOGO.forEach(([l, c, r, s]) => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', s === 'sq' ? SQUARE : QUARTER);
+    p.setAttribute('class', 'block');
+    p.setAttribute('transform', `translate(${COL_CX[l][c]} ${ROW_CY[r]}) rotate(${BASE[s]})`);
+    blockLayer.appendChild(p);
+  });
+
+  /* ---------- 가이드 (보내준 가이드 이미지에서 측정) ---------- */
+  const VX = [202.6, 343.25, 484, 625, 765, 800.2, 941.4, 1083, 1117.4, 1259.25, 1401.25, 1434.75, 1576, 1717.5];
+  const HY = [327.6, 468.75, 610.75, 752.75];
+  const R = 139;
+  // 원 중심은 가이드 선의 교차점
+  const CIRCLES = [
+    [VX[1], HY[1]], [VX[3], HY[1]],          // M
+    [VX[6], HY[1]], [VX[6], HY[2]],          // O
+    [VX[9], HY[1]], [VX[9], HY[2]],          // D
+    [VX[12], HY[2]],                         // U
+  ];
+
+  const guideLayer = document.getElementById('guides');
+  const guides = [];
+
+  function addPath(d, start, dur, ease) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('class', 'guide');
+    p.setAttribute('pathLength', '1');
+    p.setAttribute('stroke-dasharray', '1 1');
+    p.setAttribute('stroke-dashoffset', '1');
+    guideLayer.appendChild(p);
+    guides.push({ p, start, dur, ease });
+  }
+
+  const easeOutQuart   = t => 1 - Math.pow(1 - t, 4);
+  const easeOutExpo    = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  const easeInOutCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  // 1) 가로선 — 번갈아 반대 방향에서 빠르게
+  HY.forEach((y, i) => {
+    const d = i % 2 === 0 ? `M 0 ${y} H ${W}` : `M ${W} ${y} H 0`;
+    addPath(d, 0.4 + i * 0.07, 0.55, easeOutExpo);
+  });
+
+  // 2) 세로선 — 왼쪽부터 촤르륵, 위·아래 번갈아
+  VX.forEach((x, i) => {
+    const d = i % 2 === 0 ? `M ${x} 0 V ${HGT}` : `M ${x} ${HGT} V 0`;
+    addPath(d, 0.55 + i * 0.035, 0.5, easeOutExpo);
+  });
+
+  // 3) 원 — 맨 위에서 시작해 시계 방향으로 그려짐
+  CIRCLES.forEach(([cx, cy], i) => {
+    const d = `M ${cx} ${cy - R} A ${R} ${R} 0 1 1 ${cx} ${cy + R} A ${R} ${R} 0 1 1 ${cx} ${cy - R}`;
+    addPath(d, 1.1 + i * 0.08, 0.7, easeInOutCubic);
+  });
+
+  const END = Math.max(...guides.map(g => g.start + g.dur));
+
+  function render(t) {
+    for (const g of guides) {
+      const k = Math.min(1, Math.max(0, (t - g.start) / g.dur));
+      g.p.setAttribute('stroke-dashoffset', (1 - g.ease(k)).toFixed(4));
+    }
+  }
+
+  let raf = null, t0 = 0;
+  function frame(now) {
+    const t = (now - t0) / 1000;
+    if (t >= END) { render(END); raf = null; return; }
+    render(t);
+    raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    if (raf) cancelAnimationFrame(raf);
+    render(0);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { render(END); return; }
+    t0 = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  render(0);
+  if (document.readyState === 'complete') play(); else window.addEventListener('load', play);
+
+  /* Replay — 쇼잉 적용 시 제거 */
+  document.getElementById('replay').addEventListener('click', play);
+  window.addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') play(); });
+
+  window.moduGuide = { play };
+})();
+</script>
+</body>
+</html>
