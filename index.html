@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Move Turn See 쇼잉</title>
+<title>모두 · 쇼잉</title><link rel="icon" href="img/logo.svg">
 <style>
 /* VOICE  학기 프로젝트 쇼잉. 지난주 발표 구성(12~30p) 순서 그대로, 작고 정돈된 케이스 스터디
    IDEA   블록처럼 조립되는 GUI → 페이지도 같은 카드 블록으로 조립
@@ -17,7 +17,7 @@
   --f:"PretendardV","Pretendard Variable","Pretendard",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:var(--t3)/1.75 var(--f);overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:var(--t3)/1.5 var(--f);overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(80px,10vw,160px) max(6vw,20px)}
@@ -27,7 +27,7 @@ img{max-width:100%;display:block}
 
 /* nav: 로고만 */
 nav{position:fixed;top:0;left:0;z-index:20;height:60px;display:flex;align-items:center;padding:0 max(5vw,16px);color:#fff;mix-blend-mode:difference}
-.mark{display:grid;grid-template-columns:repeat(2,7px);gap:2px}.mark i{width:7px;height:7px;border-radius:2px;background:currentColor}
+.mark{display:block;width:26px;height:26px}.mark i{width:7px;height:7px;border-radius:2px;background:currentColor}
 
 /* 오프닝 */
 .hero{position:relative;height:100svh;min-height:560px;background:#0B0B0B;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
@@ -37,7 +37,7 @@ nav{position:fixed;top:0;left:0;z-index:20;height:60px;display:flex;align-items:
 .slot-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
 .play{width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(255,255,255,.06);cursor:pointer}
 .play svg{width:24px;margin-left:4px}
-.slot-note p{font-size:var(--t4);color:#A8A8A2;line-height:1.6}
+.slot-note p{font-size:var(--t4);color:#A8A8A2;line-height:1.5}
 .slot-note b{display:block;color:#fff;font-weight:600;font-size:var(--t3);margin-bottom:4px}
 .hero-in{position:relative;z-index:2;padding:0 max(5vw,16px) 40px}
 .cover-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:var(--t4);line-height:1.5}
@@ -49,8 +49,8 @@ nav{position:fixed;top:0;left:0;z-index:20;height:60px;display:flex;align-items:
 .sh .lab{font-size:var(--t2);font-weight:600;color:var(--mute);margin-bottom:18px}
 .sh .lab span{display:none}
 .dark .sh .lab{color:#8C8C86}
-h2{font-size:var(--t1);line-height:1.4;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
-.lead{margin-top:20px;font-size:var(--t3);line-height:1.85;color:var(--ink2);max-width:860px}
+h2{font-size:var(--t1);line-height:1.3;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.lead{margin-top:20px;font-size:var(--t3);line-height:1.5;color:var(--ink2);max-width:860px}
 .dark .lead{color:#B4B4AE}
 /* Overview : 검정 배경, 라벨 왼쪽 */
 .ovw{background:#000;color:#fff}
@@ -73,15 +73,15 @@ h2{font-size:var(--t1);line-height:1.4;font-weight:700;letter-spacing:-.03em;tex
 .pb .arr svg{width:48px;height:16px}
 /* Persona */
 .ps{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
-.quote{font-size:var(--t1);font-weight:700;line-height:1.5;letter-spacing:-.03em}
-.ps .desc{margin-top:28px;font-size:var(--t3);color:var(--mute);line-height:1.9}
+.quote{font-size:var(--t1);font-weight:700;line-height:1.3;letter-spacing:-.03em}
+.ps .desc{margin-top:28px;font-size:var(--t3);color:var(--mute);line-height:1.5}
 .tags{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
 .tags span{background:var(--lime);color:#fff;font-size:var(--t4);font-weight:700;padding:8px 22px;border-radius:999px}
 .ps-photo{border-radius:28px;overflow:hidden;aspect-ratio:855/481}
 .ps-photo img{width:100%;height:100%;object-fit:cover}
 .np{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;margin:96px 5% 0}
 .np .badge{display:inline-flex;border:3px solid var(--lime);border-radius:999px;padding:8px 32px;font-size:var(--t2);font-weight:600;color:var(--mute);margin-bottom:28px}
-.np p{font-size:var(--t3);line-height:1.9;color:var(--ink)}
+.np p{font-size:var(--t3);line-height:1.5;color:var(--ink)}
 /* Main Page : 스탠바이미 목업 + 실제 구동 화면 */
 .mp{position:relative;aspect-ratio:1680/2340;max-width:1240px;margin:0 auto}
 .mp>img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -90,7 +90,7 @@ h2{font-size:var(--t1);line-height:1.4;font-weight:700;letter-spacing:-.03em;tex
 .mp .scrP{left:12.024%;top:34.060%;width:30.893%;height:39.231%}
 .mp .txt{position:absolute;left:5.2%;top:8.9%;width:30%}
 .mp .txt h3,.mp .card h3{font-size:var(--t2);font-weight:700;letter-spacing:-.01em;margin-bottom:16px}
-.mp .txt p,.mp .card p{font-size:var(--t4);line-height:1.9;color:var(--mute)}
+.mp .txt p,.mp .card p{font-size:var(--t4);line-height:1.5;color:var(--mute)}
 .mp .card{position:absolute;left:53.452%;top:54.06%;width:36.19%;height:20.21%;background:#F7F7F5;display:flex;flex-direction:column;justify-content:center;border-radius:clamp(16px,2.4vw,34px);padding:clamp(20px,3.4vw,52px) clamp(20px,2.9vw,46px);overflow:hidden}
 .mp-tools{display:flex;justify-content:flex-end;margin-bottom:16px}
 .mp-tools button{font:600 var(--t4) var(--f);border:1px solid var(--line);background:#fff;border-radius:99px;height:44px;padding:0 18px;cursor:pointer;color:var(--ink)}
@@ -101,8 +101,8 @@ h2{font-size:var(--t1);line-height:1.4;font-weight:700;letter-spacing:-.03em;tex
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .c{background:var(--card);border-radius:28px;padding:36px 36px;display:flex;flex-direction:column;gap:12px}
-.c h3{font-size:var(--t2);font-weight:700;letter-spacing:-.01em;line-height:1.5}
-.c p{font-size:var(--t3);color:var(--ink2);line-height:1.8}
+.c h3{font-size:var(--t2);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.c p{font-size:var(--t3);color:var(--ink2);line-height:1.5}
 .c .k{font-size:var(--t4);color:var(--mute);font-weight:500}
 .c.ink{background:var(--ink);color:#fff}.c.ink p{color:#B4B4AE}.c.ink .k{color:var(--lime)}
 .dark .c{background:var(--dark2);border:1px solid var(--dline)}.dark .c p{color:#A8A8A2}.dark .c .k{color:#8C8C86}
@@ -122,7 +122,7 @@ ul.dots li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height
 
 /* 02 배경 */
 .bg-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:24px}
-.ph{border-radius:24px;background:var(--bg2);border:1px dashed #CFCFC9;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:var(--t4);line-height:1.6;padding:24px;min-height:280px}
+.ph{border-radius:24px;background:var(--bg2);border:1px dashed #CFCFC9;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:var(--t4);line-height:1.5;padding:24px;min-height:280px}
 .alt .ph{background:#E6E6E1}
 
 /* 03 문제 → 개선 */
@@ -176,7 +176,7 @@ th.hl{color:var(--ink);background:rgba(171,226,37,.28)}
 .sw div{display:flex;flex-direction:column;gap:6px;font-size:var(--t4)}
 .sw i{aspect-ratio:1/1.4;border-radius:14px;border:1px solid var(--line)}
 .sw b{font-weight:700}.sw span{color:var(--mute)}
-.sw em{font-style:normal;color:var(--ink2);font-size:var(--t4);line-height:1.4}
+.sw em{font-style:normal;color:var(--ink2);font-size:var(--t4);line-height:1.5}
 .type .row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-top:4px;gap:12px}
 .type .row span{font-size:var(--t4);color:var(--mute);white-space:nowrap}
 .type .big{font-size:var(--t1);font-weight:700;letter-spacing:-.03em;line-height:1.3;margin:4px 0 6px}
@@ -210,7 +210,7 @@ th.hl{color:var(--ink);background:rgba(171,226,37,.28)}
 .blk.p{background:var(--lime)}
 .blk .ln{height:6px;border-radius:3px;background:#E2E2DC;margin-bottom:6px}
 .blk.p .ln{background:rgba(17,17,17,.22)}
-.blk .t{font:800 clamp(14px,2.2vw,24px)/1 var(--f);letter-spacing:-.04em;color:#111}
+.blk .t{font:800 clamp(14px,2.2vw,24px)/1.5 var(--f);letter-spacing:-.04em;color:#111}
 .cap{font-size:var(--t4);color:var(--mute)}
 .cap b{color:var(--ink);font-weight:600;margin-right:6px}
 
@@ -268,7 +268,7 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .fr .fi{position:relative;width:100%;aspect-ratio:1920/var(--h);--u:calc(100cqw / 1920)}
 .fr .a{position:absolute;white-space:nowrap;letter-spacing:0}
 .fr .bgimg{inset:0;width:100%;height:100%;display:block}
-.fr .pill{border-radius:999px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4.5);padding-top:calc(var(--u)*31)}
+.fr .pill{border-radius:999px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding-top:calc(var(--u)*31)}
 .fr .pill.out{border:calc(var(--u)*3) solid #ABE225;background:#fff}
 .fr .pill.fill{background:#ABE225}
 .fr .pt{position:static;font-weight:700;white-space:nowrap}
@@ -286,117 +286,51 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .totop{border:calc(var(--u)*2) solid #fff;border-radius:50%;background:none;cursor:pointer;padding:0;display:grid;place-items:center;box-sizing:border-box}
 .totop svg{width:44%;height:44%}
 .totop:hover{background:rgba(255,255,255,.12)}
+
+/* PDF 페이지 프레임 (Figma → PDF 벡터 그대로) */
+.pg .pgimg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.change.one{grid-template-columns:minmax(0,1fr);max-width:820px;margin:0 auto}
+.icons{display:flex;justify-content:space-between;align-items:center;color:#111}
+.icons .ico{display:block;width:calc(var(--u)*40);height:calc(var(--u)*40)}
+.icons .ico svg{width:100%;height:100%;display:block}
+.phonescr{overflow:hidden;border-radius:calc(var(--u)*46);background:#F7F7F5}
+.phonescr iframe{width:100%;height:100%;border:0;display:block}
+/* 로고 애니메이션 */
+.lg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lg path{fill:#fff;transform-box:view-box}
+.lg-lines path{opacity:0}
+.lg-circ path{opacity:0}
+.lg-pc path{opacity:0}
+.lgsec.run .lg-lines path.h{animation:lgH .9s cubic-bezier(.6,0,.2,1) calc(var(--i)*40ms) both, lgOut .8s ease 3.6s forwards}
+.lgsec.run .lg-lines path.v{animation:lgV .9s cubic-bezier(.6,0,.2,1) calc(var(--i)*40ms) both, lgOut .8s ease 3.6s forwards}
+.lgsec.run .lg-circ path{animation:lgC .8s cubic-bezier(.3,0,.2,1) calc(.7s + var(--i)*90ms) both, lgOut .8s ease 3.6s forwards}
+.lgsec.run .lg-pc path{animation:lgP .55s cubic-bezier(.3,1.4,.5,1) calc(1.4s + var(--i)*55ms) both, lgW .7s ease 3.7s forwards}
+@keyframes lgH{from{opacity:.65;transform:scaleX(0)}to{opacity:.65;transform:scaleX(1)}}
+@keyframes lgV{from{opacity:.65;transform:scaleY(0)}to{opacity:.65;transform:scaleY(1)}}
+@keyframes lgC{from{opacity:0;transform:scale(.6)}to{opacity:.4;transform:scale(1)}}
+@keyframes lgP{from{opacity:0;transform:scale(.3)}to{opacity:.3;transform:scale(1)}}
+@keyframes lgW{from{opacity:.3}to{opacity:1}}
+@keyframes lgOut{to{opacity:0}}
+.lg-replay{width:calc(var(--u)*72);height:calc(var(--u)*72);border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:calc(var(--u)*30);cursor:pointer;opacity:.6;transition:opacity .2s}
+.lg-replay:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){.lgsec .lg-pc path{opacity:1!important;animation:none!important}.lgsec .lg-lines path,.lgsec .lg-circ path{animation:none!important}}
 </style>
 </head>
 <body>
 
-<nav><span class="mark" aria-label="Move Turn See"><i></i><i></i><i></i><i></i></span></nav>
-
-<!-- 오프닝 : 교수님 피드백 반영, 영상으로 시작 -->
-<header class="hero hero-img">
-  <img src="img/hero.jpg" alt="StanbyME에 홈트레이닝 화면을 띄워두고 매트 위에서 스트레칭하는 모습">
-</header>
-
-<!-- Overview (피그마 프레임 1920×540 그대로) -->
-<section class="fr" id="overview" style="--h:540;background:#000;color:#fff">
-<div class="fi">
-<div class="a " style="left:calc(var(--u)*155);top:calc(var(--u)*155.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;">Overview</div>
-<div class="a " style="left:calc(var(--u)*411);top:calc(var(--u)*153.0);font-size:calc(var(--u)*40);line-height:calc(var(--u)*48);font-weight:700;">어디서든, 어떤 자세로든<br>운동에 맞춰 돌아가는 화면</div>
-<div class="a " style="left:calc(var(--u)*411);top:calc(var(--u)*319.1);font-size:calc(var(--u)*28);line-height:calc(var(--u)*33);font-weight:400;">LG StanbyME는 자유롭게 이동하고 가로·세로로 회전할 수 있는 스크린입니다. 이러한 특성을 활용하여, 집 안 어디에서든<br>운동 종류와 자세에 맞게 화면을 조절하며 홈트레이닝을 이어갈 수 있는 GUI를 설계하였습니다.</div>
-</div></section>
-
-<!-- Problem (1920×1080) -->
-<section class="fr" id="problem" style="--h:1080;background:#fff">
-<div class="fi">
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*121.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#808080;">Problem</div>
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*198.0);font-size:calc(var(--u)*40);line-height:calc(var(--u)*48);font-weight:700;">화면에 맞추던 운동에서, 운동에 맞추는 화면으로</div>
-<div class="a " style="left:calc(var(--u)*274);top:calc(var(--u)*314.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080;">기존의 한계</div>
-<div class="a " style="left:calc(var(--u)*1083);top:calc(var(--u)*314.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080;">개선 방향</div>
-<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*385);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">고정된 화면 위치</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">TV 위치가 고정되어 운동 공간이 제한됩니다.</div></div>
-<div class="a arw" style="left:calc(var(--u)*942);top:calc(var(--u)*433);width:calc(var(--u)*42);height:calc(var(--u)*16);"><svg viewBox="0 0 42 16" fill="none" stroke="#ABE225" stroke-width="2"><path d="M0 8h40M33 1.5 40 8l-7 6.5"/></svg></div>
-<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*385);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">이동과 회전이 가능한 화면</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">운동 환경에 맞춰 화면을 조절합니다.</div></div>
-<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*569);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">정해진 정보 배치</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">순서·시간을 내 상황에 맞게 바꾸기 어렵습니다.</div></div>
-<div class="a arw" style="left:calc(var(--u)*942);top:calc(var(--u)*617);width:calc(var(--u)*42);height:calc(var(--u)*16);"><svg viewBox="0 0 42 16" fill="none" stroke="#ABE225" stroke-width="2"><path d="M0 8h40M33 1.5 40 8l-7 6.5"/></svg></div>
-<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*569);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">루틴을 직접 조립한다</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">블록처럼 골라 쌓고, 위치와 크기를 자유롭게 조절합니다.</div></div>
-<div class="a pill out" style="left:calc(var(--u)*270);top:calc(var(--u)*753);width:calc(var(--u)*577);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#111">운동 중 조작의 불편함</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#808080">운동을 멈추고 화면에 다가가야 합니다.</div></div>
-<div class="a arw" style="left:calc(var(--u)*942);top:calc(var(--u)*801);width:calc(var(--u)*42);height:calc(var(--u)*16);"><svg viewBox="0 0 42 16" fill="none" stroke="#ABE225" stroke-width="2"><path d="M0 8h40M33 1.5 40 8l-7 6.5"/></svg></div>
-<div class="a pill fill" style="left:calc(var(--u)*1079);top:calc(var(--u)*753);width:calc(var(--u)*571);height:calc(var(--u)*111);"><div class="pt" style="font-size:calc(var(--u)*30);line-height:calc(var(--u)*36);color:#fff">어디서든 쉽게 조작한다</div><div class="pt" style="font-size:calc(var(--u)*20);line-height:calc(var(--u)*24);font-weight:500;color:#fff">큰 카드 UI와 모바일에서 운동을 간편하게 제어합니다.</div></div>
-</div></section>
-
-<!-- User Persona (1920×1620) -->
-<section class="fr" id="persona" style="--h:1620;background:#F7F7F5">
-<div class="fi">
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*122.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#808080;">User Persona</div>
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*199.0);font-size:calc(var(--u)*40);line-height:calc(var(--u)*60);font-weight:700;">퇴근 후 집에서 운동하는 퍼소나<br>서지효씨의 모습을 살펴보았습니다.</div>
-<div class="a tag" style="left:calc(var(--u)*915);top:calc(var(--u)*442);width:calc(var(--u)*142);height:calc(var(--u)*44);">#시간절약</div>
-<div class="a tag" style="left:calc(var(--u)*1093);top:calc(var(--u)*442);width:calc(var(--u)*142);height:calc(var(--u)*44);">#간편조작</div>
-<div class="a tag" style="left:calc(var(--u)*1271);top:calc(var(--u)*442);width:calc(var(--u)*142);height:calc(var(--u)*44);">#맞춤루틴</div>
-<div class="a tag" style="left:calc(var(--u)*1449);top:calc(var(--u)*442);width:calc(var(--u)*142);height:calc(var(--u)*44);">#기록관리</div>
-<div class="a tag" style="left:calc(var(--u)*1627);top:calc(var(--u)*442);width:calc(var(--u)*142);height:calc(var(--u)*44);">#꾸준함</div>
-<div class="a photo" style="left:calc(var(--u)*915);top:calc(var(--u)*536);width:calc(var(--u)*855);height:calc(var(--u)*482);"><img src="img/persona.jpg" alt="거실 매트 위에서 운동 영상을 보며 운동하는 퍼소나"></div>
-<div class="a " style="left:calc(var(--u)*151);top:calc(var(--u)*578.4);font-size:calc(var(--u)*42);line-height:calc(var(--u)*63);font-weight:700;">"바닥에서 운동할 때도<br>영상을 편하게 보고 싶어요"</div>
-<div class="a " style="left:calc(var(--u)*151);top:calc(var(--u)*745.3);font-size:calc(var(--u)*24);line-height:calc(var(--u)*45);font-weight:500;color:#8E8E8E;">퇴근 후 거실 매트 위에서 운동 영상을 보며 스트레칭과 근력 운동을 하는<br>사용자입니다. 짧은 시간 안에 나에게 맞는 루틴을 꾸준히 이어가고, 운동<br>기록도 한눈에 확인하고 싶어 합니다.</div>
-<div class="a badge" style="left:calc(var(--u)*234);top:calc(var(--u)*1140);width:calc(var(--u)*182);height:calc(var(--u)*63);">Needs</div>
-<div class="a badge" style="left:calc(var(--u)*1135);top:calc(var(--u)*1140);width:calc(var(--u)*238);height:calc(var(--u)*63);">Pain points</div>
-<div class="a " style="left:calc(var(--u)*235);top:calc(var(--u)*1232.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36);font-weight:400;color:#111;letter-spacing:-.025em;">운동 동작이 계속 바뀌어도 운동 영상과 남은 시간, 다음 동작 같은<br>정보를 한눈에 확인하고 싶습니다. 운동 흐름이 끊기지 않도록 자리<br>에서 일어나지 않고도 영상을 멈추거나 넘길 수 있기를 바랍니다.<br>또한 그날의 컨디션과 시간에 맞춰 루틴을 조절하고, 운동 기록을<br>쌓아 꾸준히 이어가고 싶습니다.</div>
-<div class="a " style="left:calc(var(--u)*1136);top:calc(var(--u)*1232.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36);font-weight:400;color:#111;letter-spacing:-.025em;">TV는 정해진 위치에 고정되어 있어 바닥 운동을 할 때는 화면<br>이 시선에서 멀어지고, 영상 속 동작과 정보가 작게 보입니다.<br>영상을 멈추거나 다음 동작으로 넘기려면 매번 일어나 리모컨<br>이나 휴대폰을 찾아야 해 운동 흐름이 자주 끊깁니다.</div>
-</div></section>
-
-<!-- Design concept 1~3 (피그마 프레임 그대로) -->
-<section class="fr" id="concept" style="--h:540;background:#000;color:#fff"><div class="fi">
-<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*120.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;">Design concept</div>
-<div class="a" style="left:calc(var(--u)*0);top:calc(var(--u)*180.8);font-size:calc(var(--u)*64);line-height:calc(var(--u)*96);font-weight:700;width:calc(var(--u)*1920);text-align:center;"><span style="color:#ABE225">스탠바이미</span>, 공간에 맞춰<br>조립하는 나만의 운동 화면</div>
-</div></section>
-<section class="fr" id="concept2" style="--h:1080;background:#fff"><div class="fi">
-<div class="a" style="left:calc(var(--u)*150);top:calc(var(--u)*125.0);font-size:calc(var(--u)*40);line-height:calc(var(--u)*48);font-weight:600;">왜 Building blocks인가</div>
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*235);width:calc(var(--u)*407);height:calc(var(--u)*204);background:#F7F7F5;border-radius:calc(var(--u)*40)"></div>
-<div class="a" style="left:calc(var(--u)*150);top:calc(var(--u)*274.3);font-size:calc(var(--u)*24);line-height:calc(var(--u)*37);font-weight:600;width:calc(var(--u)*407);text-align:center;">사용자마다 필요한 정보가 다름</div>
-<div class="a" style="left:calc(var(--u)*150);top:calc(var(--u)*340.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*30);font-weight:400;width:calc(var(--u)*407);text-align:center;color:#808080;">운동 중 중요하게 확인하는 정보와 우선<br>순위는 사용자마다 다를 수 있습니다.</div>
-<div class="a " style="left:calc(var(--u)*757);top:calc(var(--u)*235);width:calc(var(--u)*407);height:calc(var(--u)*204);background:#F7F7F5;border-radius:calc(var(--u)*40)"></div>
-<div class="a" style="left:calc(var(--u)*757);top:calc(var(--u)*258.3);font-size:calc(var(--u)*24);line-height:calc(var(--u)*37);font-weight:600;width:calc(var(--u)*407);text-align:center;">자유롭게 조합하는<br>Building blocks</div>
-<div class="a" style="left:calc(var(--u)*757);top:calc(var(--u)*355.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*30);font-weight:400;width:calc(var(--u)*407);text-align:center;color:#808080;">조립 블록의 결합과 재배치<br>특성을 GUI에 적용했습니다.</div>
-<div class="a " style="left:calc(var(--u)*1364);top:calc(var(--u)*235);width:calc(var(--u)*407);height:calc(var(--u)*204);background:#F7F7F5;border-radius:calc(var(--u)*40)"></div>
-<div class="a" style="left:calc(var(--u)*1364);top:calc(var(--u)*274.3);font-size:calc(var(--u)*24);line-height:calc(var(--u)*37);font-weight:600;width:calc(var(--u)*407);text-align:center;">나에게 맞게 구성하는 운동 화면</div>
-<div class="a" style="left:calc(var(--u)*1364);top:calc(var(--u)*340.0);font-size:calc(var(--u)*20);line-height:calc(var(--u)*30);font-weight:400;width:calc(var(--u)*407);text-align:center;color:#808080;">운동 정보 카드의 위치와 크기를<br>자유롭게 조절할 수 있습니다.</div>
-<div class="a arw" style="left:calc(var(--u)*640);top:calc(var(--u)*332);width:calc(var(--u)*35);height:calc(var(--u)*16);"><svg viewBox="0 0 35 16" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 8h33M27 2l6 6-6 6"/></svg></div>
-<div class="a arw" style="left:calc(var(--u)*1246);top:calc(var(--u)*329);width:calc(var(--u)*35);height:calc(var(--u)*16);"><svg viewBox="0 0 35 16" fill="none" stroke="#111" stroke-width="1.6"><path d="M0 8h33M27 2l6 6-6 6"/></svg></div>
-<div class="a" style="left:calc(var(--u)*150);top:calc(var(--u)*558.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:500;color:#808080;">블록의 특징과 GUI 적용</div>
-<div class="a " style="left:calc(var(--u)*193);top:calc(var(--u)*635);width:calc(var(--u)*328);height:calc(var(--u)*328);border:calc(var(--u)*3) solid #ABE225;border-radius:50%;box-sizing:border-box"></div>
-<div class="a" style="left:calc(var(--u)*190);top:calc(var(--u)*739.5);font-size:calc(var(--u)*40);line-height:calc(var(--u)*57);font-weight:600;width:calc(var(--u)*328);text-align:center;">카드 위치 변경</div>
-<div class="a" style="left:calc(var(--u)*190);top:calc(var(--u)*820.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*30);font-weight:400;width:calc(var(--u)*328);text-align:center;color:#808080;">콘텐츠 블록을 이동한다</div>
-<div class="a " style="left:calc(var(--u)*595);top:calc(var(--u)*635);width:calc(var(--u)*328);height:calc(var(--u)*328);border:calc(var(--u)*3) solid #ABE225;border-radius:50%;box-sizing:border-box"></div>
-<div class="a" style="left:calc(var(--u)*592);top:calc(var(--u)*712.5);font-size:calc(var(--u)*40);line-height:calc(var(--u)*57);font-weight:600;width:calc(var(--u)*328);text-align:center;">원하는 정보<br>중심으로 화면 구성</div>
-<div class="a" style="left:calc(var(--u)*592);top:calc(var(--u)*847.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*30);font-weight:400;width:calc(var(--u)*328);text-align:center;color:#808080;">블록을 조합한다</div>
-<div class="a " style="left:calc(var(--u)*997);top:calc(var(--u)*635);width:calc(var(--u)*328);height:calc(var(--u)*328);border:calc(var(--u)*3) solid #ABE225;border-radius:50%;box-sizing:border-box"></div>
-<div class="a" style="left:calc(var(--u)*994);top:calc(var(--u)*712.5);font-size:calc(var(--u)*40);line-height:calc(var(--u)*57);font-weight:600;width:calc(var(--u)*328);text-align:center;">화면 회전 시<br>카드 자동 재배치</div>
-<div class="a" style="left:calc(var(--u)*994);top:calc(var(--u)*847.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*30);font-weight:400;width:calc(var(--u)*328);text-align:center;color:#808080;">블록을 재배치한다</div>
-<div class="a " style="left:calc(var(--u)*1399);top:calc(var(--u)*635);width:calc(var(--u)*328);height:calc(var(--u)*328);border:calc(var(--u)*3) solid #ABE225;border-radius:50%;box-sizing:border-box"></div>
-<div class="a" style="left:calc(var(--u)*1396);top:calc(var(--u)*739.5);font-size:calc(var(--u)*40);line-height:calc(var(--u)*57);font-weight:600;width:calc(var(--u)*328);text-align:center;">카드 크기 조절</div>
-<div class="a" style="left:calc(var(--u)*1396);top:calc(var(--u)*820.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*30);font-weight:400;width:calc(var(--u)*328);text-align:center;color:#808080;">블록의 크기를 달리한다</div>
-</div></section>
-<section class="fr" id="system" style="--h:1080;background:#F7F7F5"><div class="fi">
-<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*129.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#808080;">Design Guide</div>
-<div class="a" style="left:calc(var(--u)*450);top:calc(var(--u)*118.0);font-size:calc(var(--u)*40);line-height:calc(var(--u)*48);font-weight:700;">원거리 시청과 터치를 고려한 컬러와 폰트</div>
-<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*307.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;">Color</div>
-<div class="a" style="left:calc(var(--u)*1040);top:calc(var(--u)*317.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;">Typography</div>
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*359);width:calc(var(--u)*800);height:calc(var(--u)*235);background:#ABE225;border-radius:calc(var(--u)*40) calc(var(--u)*40) 0 0"></div>
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*610);width:calc(var(--u)*390);height:calc(var(--u)*155);background:#111"></div>
-<div class="a " style="left:calc(var(--u)*560);top:calc(var(--u)*610);width:calc(var(--u)*390);height:calc(var(--u)*155);background:#333"></div>
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*781);width:calc(var(--u)*390);height:calc(var(--u)*155);background:#F7F7F5;border-radius:0 0 0 calc(var(--u)*40)"></div>
-<div class="a " style="left:calc(var(--u)*560);top:calc(var(--u)*781);width:calc(var(--u)*390);height:calc(var(--u)*155);background:#fff;border-radius:0 0 calc(var(--u)*40) 0"></div>
-<div class="a" style="left:calc(var(--u)*185);top:calc(var(--u)*388.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#fff;">#ABE225</div>
-<div class="a" style="left:calc(var(--u)*185);top:calc(var(--u)*639.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#fff;">#111111</div>
-<div class="a" style="left:calc(var(--u)*592);top:calc(var(--u)*638.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#fff;">#333333</div>
-<div class="a" style="left:calc(var(--u)*185);top:calc(var(--u)*810.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#111;">#F7F7F5</div>
-<div class="a" style="left:calc(var(--u)*592);top:calc(var(--u)*810.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#111;">#FFFFFF</div>
-<div class="a" style="left:calc(var(--u)*1040);top:calc(var(--u)*411.8);font-size:calc(var(--u)*130);line-height:calc(var(--u)*130);font-weight:700;letter-spacing:-.01em;">Pretendard</div>
-<div class="a" style="left:calc(var(--u)*1040);top:calc(var(--u)*592.3);font-size:calc(var(--u)*34);line-height:calc(var(--u)*40);font-weight:700;">추천 운동</div>
-<div class="a" style="left:calc(var(--u)*1040);top:calc(var(--u)*701.6);font-size:calc(var(--u)*28);line-height:calc(var(--u)*34);font-weight:400;">동작을 따라 해 보세요</div>
-<div class="a" style="left:calc(var(--u)*1040);top:calc(var(--u)*805.7);font-size:calc(var(--u)*26);line-height:calc(var(--u)*32);font-weight:700;">남은 시간</div>
-<div class="a" style="left:calc(var(--u)*1000);top:calc(var(--u)*599.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;width:calc(var(--u)*722);text-align:right;">Display 72px · Title 34px</div>
-<div class="a" style="left:calc(var(--u)*1000);top:calc(var(--u)*706.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;width:calc(var(--u)*722);text-align:right;">Body · Regular · 28px</div>
-<div class="a" style="left:calc(var(--u)*1000);top:calc(var(--u)*808.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;width:calc(var(--u)*722);text-align:right;">Label · Bold · 26px</div>
-</div></section>
+<section class="fr pg" id="p1" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p1.svg" alt="modu — Interaction Design, Prof. 김승언 교수님, 22561004 고서현" decoding="async"></div></section>
+<section class="fr lgsec" id="logo" style="--h:1080;background:#000"><div class="fi"><svg class="lg" viewBox="0 0 1920 1080" role="img" aria-label="modu 로고 애니메이션"><g class="lg-lines"><path class="v" style="--i:0;transform-origin:202.9px 540.3px" d="M 202.914062 0.285156 L 202.414062 0.285156 L 202.414062 1080.285156 L 203.414062 1080.285156 L 203.414062 0.285156 Z M 202.914062 0.285156 "/><path class="v" style="--i:1;transform-origin:343.2px 540.3px" d="M 343.214844 0.285156 L 342.714844 0.285156 L 342.714844 1080.285156 L 343.714844 1080.285156 L 343.714844 0.285156 Z M 343.214844 0.285156 "/><path class="h" style="--i:2;transform-origin:992.2px 328.2px" d="M 1.359375 328.164062 L 1.359375 328.664062 L 1983.074219 328.664062 L 1983.074219 327.664062 L 1.359375 327.664062 Z M 1.359375 328.164062 "/><path class="h" style="--i:3;transform-origin:975.0px 469.3px" d="M -15.875 469.296875 L -15.875 469.796875 L 1965.839844 469.796875 L 1965.839844 468.796875 L -15.875 468.796875 Z M -15.875 469.296875 "/><path class="h" style="--i:4;transform-origin:978.8px 611.2px" d="M -12.085938 611.210938 L -12.085938 611.710938 L 1969.628906 611.710938 L 1969.628906 610.710938 L -12.085938 610.710938 Z M -12.085938 611.210938 "/><path class="h" style="--i:5;transform-origin:980.9px 753.2px" d="M -9.980469 753.25 L -9.980469 753.75 L 1971.734375 753.75 L 1971.734375 752.75 L -9.980469 752.75 Z M -9.980469 753.25 "/><path class="v" style="--i:6;transform-origin:484.4px 533.5px" d="M 484.414062 -30.480469 L 483.914062 -30.480469 L 483.914062 1097.394531 L 484.914062 1097.394531 L 484.914062 -30.480469 Z M 484.414062 -30.480469 "/><path class="v" style="--i:7;transform-origin:625.6px 545.7px" d="M 625.636719 -18.207031 L 625.136719 -18.207031 L 625.136719 1109.667969 L 626.136719 1109.667969 L 626.136719 -18.207031 Z M 625.636719 -18.207031 "/><path class="v" style="--i:8;transform-origin:765.6px 548.8px" d="M 765.578125 -15.140625 L 765.078125 -15.140625 L 765.078125 1112.738281 L 766.078125 1112.738281 L 766.078125 -15.140625 Z M 765.578125 -15.140625 "/><path class="v" style="--i:9;transform-origin:800.3px 550.0px" d="M 800.3125 -13.945312 L 799.8125 -13.945312 L 799.8125 1113.929688 L 800.8125 1113.929688 L 800.8125 -13.945312 Z M 800.3125 -13.945312 "/><path class="v" style="--i:10;transform-origin:941.8px 549.7px" d="M 941.820312 -14.226562 L 941.320312 -14.226562 L 941.320312 1113.648438 L 942.320312 1113.648438 L 942.320312 -14.226562 Z M 941.820312 -14.226562 "/><path class="v" style="--i:11;transform-origin:1083.4px 546.6px" d="M 1083.359375 -17.347656 L 1082.859375 -17.347656 L 1082.859375 1110.527344 L 1083.859375 1110.527344 L 1083.859375 -17.347656 Z M 1083.359375 -17.347656 "/><path class="v" style="--i:12;transform-origin:1117.8px 546.6px" d="M 1117.835938 -17.347656 L 1117.335938 -17.347656 L 1117.335938 1110.527344 L 1118.335938 1110.527344 L 1118.335938 -17.347656 Z M 1117.835938 -17.347656 "/><path class="v" style="--i:13;transform-origin:1259.7px 549.0px" d="M 1259.722656 -14.894531 L 1259.222656 -14.894531 L 1259.222656 1112.980469 L 1260.222656 1112.980469 L 1260.222656 -14.894531 Z M 1259.722656 -14.894531 "/><path class="v" style="--i:14;transform-origin:1401.8px 549.0px" d="M 1401.75 -14.894531 L 1401.25 -14.894531 L 1401.25 1112.980469 L 1402.25 1112.980469 L 1402.25 -14.894531 Z M 1401.75 -14.894531 "/><path class="v" style="--i:15;transform-origin:1435.3px 548.5px" d="M 1435.253906 -15.394531 L 1434.753906 -15.394531 L 1434.753906 1112.480469 L 1435.753906 1112.480469 L 1435.753906 -15.394531 Z M 1435.253906 -15.394531 "/><path class="v" style="--i:16;transform-origin:1576.4px 548.6px" d="M 1576.375 -15.328125 L 1575.875 -15.328125 L 1575.875 1112.546875 L 1576.875 1112.546875 L 1576.875 -15.328125 Z M 1576.375 -15.328125 "/><path class="v" style="--i:17;transform-origin:1718.0px 553.7px" d="M 1718.007812 -10.234375 L 1717.507812 -10.234375 L 1717.507812 1117.640625 L 1718.507812 1117.640625 L 1718.507812 -10.234375 Z M 1718.007812 -10.234375 "/></g><g class="lg-circ"><path style="--i:0;transform-origin:343.2px 469.5px" d="M 482.5 469.484375 L 481.5 469.484375 C 481.5 545.847656 419.597656 607.75 343.234375 607.75 L 343.234375 609.75 C 420.699219 609.75 483.5 546.953125 483.5 469.484375 Z M 343.234375 608.75 L 343.234375 607.75 C 266.871094 607.75 204.96875 545.847656 204.96875 469.484375 L 202.96875 469.484375 C 202.96875 546.953125 265.769531 609.75 343.234375 609.75 Z M 203.96875 469.484375 L 204.96875 469.484375 C 204.96875 393.125 266.871094 331.21875 343.234375 331.21875 L 343.234375 329.21875 C 265.769531 329.21875 202.96875 392.019531 202.96875 469.484375 Z M 343.234375 330.21875 L 343.234375 331.21875 C 419.597656 331.21875 481.5 393.125 481.5 469.484375 L 483.5 469.484375 C 483.5 392.019531 420.699219 329.21875 343.234375 329.21875 Z M 343.234375 330.21875 "/><path style="--i:1;transform-origin:625.1px 467.9px" d="M 764.402344 467.929688 L 763.402344 467.929688 C 763.402344 544.292969 701.5 606.195312 625.136719 606.195312 L 625.136719 608.195312 C 702.601562 608.195312 765.402344 545.394531 765.402344 467.929688 Z M 625.136719 607.195312 L 625.136719 606.195312 C 548.773438 606.195312 486.871094 544.292969 486.871094 467.929688 L 484.871094 467.929688 C 484.871094 545.394531 547.671875 608.195312 625.136719 608.195312 Z M 485.871094 467.929688 L 486.871094 467.929688 C 486.871094 391.566406 548.773438 329.664062 625.136719 329.664062 L 625.136719 327.664062 C 547.671875 327.664062 484.871094 390.464844 484.871094 467.929688 Z M 625.136719 328.664062 L 625.136719 329.664062 C 701.5 329.664062 763.402344 391.566406 763.402344 467.929688 L 765.402344 467.929688 C 765.402344 390.464844 702.601562 327.664062 625.136719 327.664062 Z M 625.136719 328.664062 "/><path style="--i:2;transform-origin:941.0px 469.5px" d="M 1080.277344 469.484375 L 1079.277344 469.484375 C 1079.277344 545.847656 1017.375 607.75 941.011719 607.75 L 941.011719 609.75 C 1018.476562 609.75 1081.277344 546.953125 1081.277344 469.484375 Z M 941.011719 608.75 L 941.011719 607.75 C 864.648438 607.75 802.746094 545.847656 802.746094 469.484375 L 800.746094 469.484375 C 800.746094 546.953125 863.546875 609.75 941.011719 609.75 Z M 801.746094 469.484375 L 802.746094 469.484375 C 802.746094 393.125 864.648438 331.21875 941.011719 331.21875 L 941.011719 329.21875 C 863.546875 329.21875 800.746094 392.019531 800.746094 469.484375 Z M 941.011719 330.21875 L 941.011719 331.21875 C 1017.375 331.21875 1079.277344 393.125 1079.277344 469.484375 L 1081.277344 469.484375 C 1081.277344 392.019531 1018.476562 329.21875 941.011719 329.21875 Z M 941.011719 330.21875 "/><path style="--i:3;transform-origin:941.8px 611.7px" d="M 1081.054688 611.710938 L 1080.054688 611.710938 C 1080.054688 688.074219 1018.152344 749.976562 941.789062 749.976562 L 941.789062 751.976562 C 1019.253906 751.976562 1082.054688 689.175781 1082.054688 611.710938 Z M 941.789062 750.976562 L 941.789062 749.976562 C 865.425781 749.976562 803.523438 688.074219 803.523438 611.710938 L 801.523438 611.710938 C 801.523438 689.175781 864.324219 751.976562 941.789062 751.976562 Z M 802.523438 611.710938 L 803.523438 611.710938 C 803.523438 535.347656 865.425781 473.445312 941.789062 473.445312 L 941.789062 471.445312 C 864.324219 471.445312 801.523438 534.246094 801.523438 611.710938 Z M 941.789062 472.445312 L 941.789062 473.445312 C 1018.152344 473.445312 1080.054688 535.347656 1080.054688 611.710938 L 1082.054688 611.710938 C 1082.054688 534.246094 1019.253906 471.445312 941.789062 471.445312 Z M 941.789062 472.445312 "/><path style="--i:4;transform-origin:1259.2px 467.2px" d="M 1398.488281 467.152344 L 1397.488281 467.152344 C 1397.488281 543.511719 1335.585938 605.417969 1259.222656 605.417969 L 1259.222656 607.417969 C 1336.6875 607.417969 1399.488281 544.617188 1399.488281 467.152344 Z M 1259.222656 606.417969 L 1259.222656 605.417969 C 1182.859375 605.417969 1120.957031 543.511719 1120.957031 467.152344 L 1118.957031 467.152344 C 1118.957031 544.617188 1181.757812 607.417969 1259.222656 607.417969 Z M 1119.957031 467.152344 L 1120.957031 467.152344 C 1120.957031 390.789062 1182.859375 328.886719 1259.222656 328.886719 L 1259.222656 326.886719 C 1181.757812 326.886719 1118.957031 389.683594 1118.957031 467.152344 Z M 1259.222656 327.886719 L 1259.222656 328.886719 C 1335.585938 328.886719 1397.488281 390.789062 1397.488281 467.152344 L 1399.488281 467.152344 C 1399.488281 389.683594 1336.6875 326.886719 1259.222656 326.886719 Z M 1259.222656 327.886719 "/><path style="--i:5;transform-origin:1260.8px 607.2px" d="M 1400.105469 607.195312 L 1399.105469 607.195312 C 1399.105469 683.558594 1337.203125 745.460938 1260.839844 745.460938 L 1260.839844 747.460938 C 1338.308594 747.460938 1401.105469 684.660156 1401.105469 607.195312 Z M 1260.839844 746.460938 L 1260.839844 745.460938 C 1184.480469 745.460938 1122.574219 683.558594 1122.574219 607.195312 L 1120.574219 607.195312 C 1120.574219 684.660156 1183.375 747.460938 1260.839844 747.460938 Z M 1121.574219 607.195312 L 1122.574219 607.195312 C 1122.574219 530.832031 1184.480469 468.929688 1260.839844 468.929688 L 1260.839844 466.929688 C 1183.375 466.929688 1120.574219 529.730469 1120.574219 607.195312 Z M 1260.839844 467.929688 L 1260.839844 468.929688 C 1337.203125 468.929688 1399.105469 530.832031 1399.105469 607.195312 L 1401.105469 607.195312 C 1401.105469 529.730469 1338.308594 466.929688 1260.839844 466.929688 Z M 1260.839844 467.929688 "/><path style="--i:6;transform-origin:1577.4px 613.4px" d="M 1716.699219 613.417969 L 1715.699219 613.417969 C 1715.699219 689.78125 1653.792969 751.683594 1577.433594 751.683594 L 1577.433594 753.683594 C 1654.898438 753.683594 1717.699219 690.886719 1717.699219 613.417969 Z M 1577.433594 752.683594 L 1577.433594 751.683594 C 1501.070312 751.683594 1439.167969 689.78125 1439.167969 613.417969 L 1437.167969 613.417969 C 1437.167969 690.886719 1499.964844 753.683594 1577.433594 753.683594 Z M 1438.167969 613.417969 L 1439.167969 613.417969 C 1439.167969 537.058594 1501.070312 475.152344 1577.433594 475.152344 L 1577.433594 473.152344 C 1499.964844 473.152344 1437.167969 535.953125 1437.167969 613.417969 Z M 1577.433594 474.152344 L 1577.433594 475.152344 C 1653.792969 475.152344 1715.699219 537.058594 1715.699219 613.417969 L 1717.699219 613.417969 C 1717.699219 535.953125 1654.898438 473.152344 1577.433594 473.152344 Z M 1577.433594 474.152344 "/></g><g class="lg-pc"><path style="--i:0;transform-origin:272.5px 398.7px" d="M 340.769531 330.21875 C 265.359375 330.21875 204.226562 391.527344 204.226562 467.152344 L 340.769531 467.152344 Z M 340.769531 330.21875 "/><path style="--i:1;transform-origin:413.7px 398.7px" d="M 345.4375 330.21875 C 420.847656 330.21875 481.980469 391.527344 481.980469 467.152344 L 345.4375 467.152344 Z M 345.4375 330.21875 "/><path style="--i:2;transform-origin:554.9px 398.7px" d="M 623.191406 330.21875 C 547.832031 330.21875 486.734375 391.4375 486.648438 466.988281 L 486.648438 467.152344 L 623.191406 467.152344 Z M 623.191406 330.21875 "/><path style="--i:3;transform-origin:696.1px 398.7px" d="M 627.859375 330.21875 C 703.214844 330.21875 764.316406 391.4375 764.402344 466.988281 L 764.402344 467.152344 L 627.859375 467.152344 Z M 627.859375 330.21875 "/><path style="--i:4;transform-origin:272.5px 540.3px" d="M 204.226562 471.820312 L 340.769531 471.820312 L 340.769531 608.75 L 204.226562 608.75 Z M 204.226562 471.820312 "/><path style="--i:5;transform-origin:413.7px 540.3px" d="M 481.980469 608.75 C 406.570312 608.75 345.4375 547.445312 345.4375 471.820312 L 481.980469 471.820312 Z M 481.980469 608.75 "/><path style="--i:6;transform-origin:554.9px 540.3px" d="M 486.648438 608.75 C 562.007812 608.75 623.105469 547.53125 623.191406 471.980469 L 623.191406 471.820312 L 486.648438 471.820312 Z M 486.648438 608.75 "/><path style="--i:7;transform-origin:696.1px 540.3px" d="M 764.402344 471.820312 L 627.859375 471.820312 L 627.859375 608.75 L 764.402344 608.75 Z M 764.402344 471.820312 "/><path style="--i:8;transform-origin:272.5px 681.9px" d="M 204.226562 613.417969 L 340.769531 613.417969 L 340.769531 750.351562 L 204.226562 750.351562 Z M 204.226562 613.417969 "/><path style="--i:9;transform-origin:696.1px 681.9px" d="M 764.402344 613.417969 L 627.859375 613.417969 L 627.859375 750.351562 L 764.402344 750.351562 Z M 764.402344 613.417969 "/><path style="--i:10;transform-origin:870.6px 398.7px" d="M 939.457031 330.21875 C 863.5 330.21875 801.90625 391.367188 801.746094 466.855469 L 801.746094 467.152344 L 939.457031 467.152344 Z M 939.457031 330.21875 "/><path style="--i:11;transform-origin:1013.0px 398.7px" d="M 944.125 330.21875 C 1020.082031 330.21875 1081.675781 391.367188 1081.832031 466.855469 L 1081.832031 467.152344 L 944.125 467.152344 Z M 944.125 330.21875 "/><path style="--i:12;transform-origin:870.6px 540.3px" d="M 801.746094 471.820312 L 939.457031 471.820312 L 939.457031 608.75 L 801.746094 608.75 Z M 801.746094 471.820312 "/><path style="--i:13;transform-origin:1013.0px 540.3px" d="M 944.125 471.820312 L 1081.832031 471.820312 L 1081.832031 608.75 L 944.125 608.75 Z M 944.125 471.820312 "/><path style="--i:14;transform-origin:870.6px 681.9px" d="M 939.457031 750.351562 C 863.5 750.351562 801.90625 689.203125 801.746094 613.714844 L 801.746094 613.417969 L 939.457031 613.417969 Z M 939.457031 750.351562 "/><path style="--i:15;transform-origin:1013.0px 681.9px" d="M 944.125 750.351562 C 1020.082031 750.351562 1081.675781 689.203125 1081.832031 613.714844 L 1081.832031 613.417969 L 944.125 613.417969 Z M 944.125 750.351562 "/><path style="--i:16;transform-origin:1188.0px 398.7px" d="M 1119.179688 330.21875 L 1256.890625 330.21875 L 1256.890625 467.152344 L 1119.179688 467.152344 Z M 1119.179688 330.21875 "/><path style="--i:17;transform-origin:1330.4px 398.7px" d="M 1261.558594 330.21875 C 1337.5625 330.21875 1399.1875 391.445312 1399.265625 467.003906 L 1399.265625 467.152344 L 1261.558594 467.152344 Z M 1261.558594 330.21875 "/><path style="--i:18;transform-origin:1188.0px 540.3px" d="M 1119.179688 471.820312 L 1256.890625 471.820312 L 1256.890625 608.75 L 1119.179688 608.75 Z M 1119.179688 471.820312 "/><path style="--i:19;transform-origin:1330.4px 540.3px" d="M 1399.265625 608.75 L 1261.558594 608.75 L 1261.558594 471.820312 L 1399.265625 471.820312 Z M 1399.265625 608.75 "/><path style="--i:20;transform-origin:1188.0px 681.9px" d="M 1119.179688 613.417969 L 1256.890625 613.417969 L 1256.890625 750.351562 L 1119.179688 750.351562 Z M 1119.179688 613.417969 "/><path style="--i:21;transform-origin:1330.4px 681.9px" d="M 1261.558594 750.351562 C 1337.5625 750.351562 1399.1875 689.125 1399.265625 613.566406 L 1399.265625 613.417969 L 1261.558594 613.417969 Z M 1261.558594 750.351562 "/><path style="--i:22;transform-origin:1505.5px 398.7px" d="M 1436.609375 467.152344 L 1574.320312 467.152344 L 1574.320312 330.21875 L 1436.609375 330.21875 Z M 1436.609375 467.152344 "/><path style="--i:23;transform-origin:1647.8px 398.7px" d="M 1716.699219 467.152344 L 1578.988281 467.152344 L 1578.988281 330.21875 L 1716.699219 330.21875 Z M 1716.699219 467.152344 "/><path style="--i:24;transform-origin:1505.5px 540.3px" d="M 1436.609375 608.75 L 1574.320312 608.75 L 1574.320312 471.820312 L 1436.609375 471.820312 Z M 1436.609375 608.75 "/><path style="--i:25;transform-origin:1647.8px 540.3px" d="M 1716.699219 608.75 L 1578.988281 608.75 L 1578.988281 471.820312 L 1716.699219 471.820312 Z M 1716.699219 608.75 "/><path style="--i:26;transform-origin:1505.5px 681.9px" d="M 1574.320312 750.351562 C 1498.316406 750.351562 1436.691406 689.125 1436.609375 613.566406 L 1436.609375 613.417969 L 1574.320312 613.417969 Z M 1574.320312 750.351562 "/><path style="--i:27;transform-origin:1647.8px 681.9px" d="M 1578.988281 750.351562 C 1654.996094 750.351562 1716.617188 689.125 1716.699219 613.566406 L 1716.699219 613.417969 L 1578.988281 613.417969 Z M 1578.988281 750.351562 "/></g></svg><button class="a lg-replay" id="lgReplay" style="left:calc(var(--u)*1760);top:calc(var(--u)*980)" aria-label="로고 애니메이션 다시 보기">↻</button></div></section>
+<section class="fr pg" id="p3" style="--h:540"><div class="fi"><img class="pgimg" src="img/pages/p3.svg" alt="Overview" decoding="async"></div></section>
+<section class="fr pg" id="p4" style="--h:810"><div class="fi"><img class="pgimg" src="img/pages/p4.svg" alt="2025 국민생활체육조사" decoding="async"></div></section>
+<section class="fr pg" id="p5" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p5.svg" alt="Pain points" decoding="async"></div></section>
+<section class="fr pg" id="p6" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p6.svg" alt="User persona" decoding="async"></div></section>
+<section class="fr pg" id="p7" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p7.svg" alt="Problem / Insight" decoding="async"></div></section>
+<section class="fr pg" id="p8" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p8.svg" alt="Device" decoding="async"></div></section>
+<section class="fr pg" id="p9" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p9.svg" alt="Insight" decoding="async"></div></section>
+<section class="fr pg" id="p10" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p10.svg" alt="Design concept" decoding="async"></div></section>
+<section class="fr pg" id="p11" style="--h:1620"><div class="fi"><img class="pgimg" src="img/pages/p11.svg" alt="modu = Modular + 모두" decoding="async"></div></section>
+<section class="fr pg" id="p12" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p12.svg" alt="modu 로고 그리드" decoding="async"></div></section>
+<section class="fr pg" id="p13" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p13.svg" alt="Design system" decoding="async"><div class="a icons" style="left:calc(var(--u)*214);top:calc(var(--u)*886);width:calc(var(--u)*1507);height:calc(var(--u)*40)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10C19.5 15.6 12 20 12 20z"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10C19.5 15.6 12 20 12 20z"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.4"></rect></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6v12L9 12z" fill="currentColor"></path><path d="M6 6v12"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6v12l9-6z" fill="currentColor"></path><path d="M18 6v12"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"></rect></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3.5" width="10" height="17" rx="2.5"></rect><path d="M3 9.5a9 9 0 0 1 2-3.5M21 14.5a9 9 0 0 1-2 3.5"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"></path><path d="M4 4v4.5h4.5"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 20h6v-6M20 20l-7-7M10 4H4v6M4 4l7 7"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="10" height="10" rx="2.5"></rect><rect x="15.5" y="3.5" width="5" height="5" rx="1.5"></rect><rect x="15.5" y="10.5" width="5" height="10" rx="1.5"></rect><rect x="3.5" y="15.5" width="10" height="5" rx="1.5"></rect></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="5"></rect><circle cx="12" cy="9" r="2.4"></circle><path d="M10 15h4M10 18h4"></path></svg></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"></path></svg></span></div></div></section>
 
 <!-- Wireframe (피그마 이미지 그대로, 1920×1080) -->
 <section class="fr" id="wireframe" style="background:#F7F7F5">
@@ -410,29 +344,11 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
       <div class="lab">Screen change</div>
       <div><h2>화면 방향에 따라 달라지는 GUI 레이아웃</h2></div>
     </div>
-    <div class="change">
+    <div class="change one">
       <div class="stagebox">
         
         <div class="sbm" id="sbm"><div class="pole"></div><div class="base"></div><div class="scrn"><div class="ui" id="ui"></div></div></div>
         <p class="cap"><b>같은 블록, 다른 배치</b></p>
-      </div>
-      <div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>항목</th><th>가로</th><th>세로</th></tr></thead>
-            <tbody>
-              <tr><td>레이아웃</td><td>가로 중심의 카드 배치</td><td>세로 중심의 카드 배치</td></tr>
-              <tr><td>운동 영상</td><td>넓은 영상 영역</td><td>상단 중심의 영상 영역</td></tr>
-              <tr><td>운동 정보</td><td>영상 옆 정보 카드 배치</td><td>영상 아래 정보 카드 배치</td></tr>
-              <tr><td>화면 특징</td><td>여러 정보를 한눈에 확인</td><td>운동 영상과 주요 정보에 집중</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="chips" style="margin-top:24px"><span class="chip">화면 회전</span><span class="arr">→</span><span class="chip">화면 비율 변경</span><span class="arr">→</span><span class="chip on">카드 자동 재배치</span></div>
-        <div class="g2" style="margin-top:24px">
-          <div class="shot"><img src="img/play.jpg" alt="가로 화면"></div>
-          <div class="shot" style="background:#fff"><img src="img/portrait.jpg" alt="세로 화면" style="object-fit:contain;object-position:center"></div>
-        </div>
       </div>
     </div>
   </div>
@@ -463,26 +379,29 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 <section class="fr" id="mainpage" style="--h:2700;background:#fff">
 <div class="fi">
 <img class="a bgimg" src="img/mainpage_bg.jpg" alt="">
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*120.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#808080;">Main Page</div>
-<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*198.0);font-size:calc(var(--u)*40);line-height:calc(var(--u)*60);font-weight:700;">운동 선택부터 완료까지,<br>제 구동 화면으로 담은 사용 흐름</div>
-<div class="a " style="left:calc(var(--u)*209);top:calc(var(--u)*564.9);font-size:calc(var(--u)*42);line-height:calc(var(--u)*50);font-weight:600;">스탠바이미 실제 구동 화면</div>
-<div class="a " style="left:calc(var(--u)*209);top:calc(var(--u)*662.3);font-size:calc(var(--u)*24);line-height:calc(var(--u)*45);font-weight:400;color:#808080;">실제로 구동되는 StanbyME GUI와 운동의 전체 과<br>정을 담았습니다. 운동 선택, 화면 배치, 화면 회전, 모<br>바일 제어, 운동 완료까지의 흐름을 순서대로 확인할<br>수 있습니다.</div>
-<div class="a " style="left:calc(var(--u)*1076);top:calc(var(--u)*1703.9);font-size:calc(var(--u)*42);line-height:calc(var(--u)*50);font-weight:600;">스탠바이미 세로 화면</div>
-<div class="a " style="left:calc(var(--u)*1076);top:calc(var(--u)*1800.3);font-size:calc(var(--u)*24);line-height:calc(var(--u)*45);font-weight:400;color:#808080;">세로 화면은 좁은 공간이나 바닥에서 하는 운동을 위<br>한 구성입니다. StanbyME를 세로로 돌리면 블록이<br>화면 비율에 맞춰 자동으로 다시 배치되어 쌓입니다.<br>조작 버튼은 화면 아래쪽에 모아, 앉거나 누운 자세에<br>서도 손을 뻗어 쉽게 누를 수 있도록 하였습니다.</div>
-<div class="a scr" style="left:calc(var(--u)*819);top:calc(var(--u)*441);width:calc(var(--u)*935);height:calc(var(--u)*530);"><iframe id="guiL" src="stanbyme_gui.html" title="StanbyME 가로 화면"></iframe></div>
-<div class="a scr" style="left:calc(var(--u)*322);top:calc(var(--u)*1157);width:calc(var(--u)*519);height:calc(var(--u)*918);"><iframe id="guiP" src="stanbyme_gui.html" title="StanbyME 세로 화면"></iframe></div>
+<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*114.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36.0);font-weight:600;color:#808080;">Main Page</div>
+<div class="a " style="left:calc(var(--u)*150);top:calc(var(--u)*202.0);font-size:calc(var(--u)*40);line-height:calc(var(--u)*52.0);font-weight:700;">운동 선택부터 완료까지,<br>제 구동 화면으로 담은 사용 흐름</div>
+<div class="a " style="left:calc(var(--u)*209);top:calc(var(--u)*562.6);font-size:calc(var(--u)*42);line-height:calc(var(--u)*54.6);font-weight:600;">스탠바이미 실제 구동 화면</div>
+<div class="a " style="left:calc(var(--u)*209);top:calc(var(--u)*666.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36.0);font-weight:400;color:#808080;">실제로 구동되는 StanbyME GUI와 운동의 전체 과<br>정을 담았습니다. 운동 선택, 화면 배치, 화면 회전, 모<br>바일 제어, 운동 완료까지의 흐름을 순서대로 확인할<br>수 있습니다.</div>
+<div class="a " style="left:calc(var(--u)*1076);top:calc(var(--u)*1701.6);font-size:calc(var(--u)*42);line-height:calc(var(--u)*54.6);font-weight:600;">스탠바이미 세로 화면</div>
+<div class="a " style="left:calc(var(--u)*1076);top:calc(var(--u)*1804.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36.0);font-weight:400;color:#808080;">세로 화면은 좁은 공간이나 바닥에서 하는 운동을 위<br>한 구성입니다. StanbyME를 세로로 돌리면 블록이<br>화면 비율에 맞춰 자동으로 다시 배치되어 쌓입니다.<br>조작 버튼은 화면 아래쪽에 모아, 앉거나 누운 자세에<br>서도 손을 뻗어 쉽게 누를 수 있도록 하였습니다.</div>
+<div class="a scr" style="left:calc(var(--u)*819);top:calc(var(--u)*441);width:calc(var(--u)*935);height:calc(var(--u)*530);"><iframe id="guiL" src="stanbyme_gui.html" loading="eager" title="StanbyME 가로 화면"></iframe></div>
+<div class="a scr" style="left:calc(var(--u)*322);top:calc(var(--u)*1157);width:calc(var(--u)*519);height:calc(var(--u)*918);"><iframe id="guiP" src="stanbyme_gui.html" loading="eager" title="StanbyME 세로 화면"></iframe></div>
 </div></section>
+
+<section class="fr pg" id="p18" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p18.svg" alt="StanbyME 가로 화면 목업" decoding="async"></div></section>
+<section class="fr pg" id="p19" style="--h:1080"><div class="fi"><img class="pgimg" src="img/pages/p19.svg" alt="StanbyME 세로 화면과 모바일 목업" decoding="async"><div class="a phonescr" style="left:calc(var(--u)*1242);top:calc(var(--u)*141);width:calc(var(--u)*352);height:calc(var(--u)*742)"><iframe id="guiM" src="stanbyme_gui.html?m=phone" loading="eager" title="모바일 리모컨 화면"></iframe></div></div></section>
 
 <!-- 마무리 -->
 <footer class="fr" id="footer" style="--h:540;background:#000;color:#fff"><div class="fi">
-<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*121.2);font-size:calc(var(--u)*20);line-height:calc(var(--u)*20);font-weight:600;color:#fff">Information</div>
-<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*175.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#fff">Go seohyun</div>
-<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*227.3);font-size:calc(var(--u)*16);line-height:calc(var(--u)*29);font-weight:500;color:#fff">Kaywon University of Art &amp; Design<br>Digital Media Design</div>
-<div class="a" style="left:calc(var(--u)*561);top:calc(var(--u)*118.2);font-size:calc(var(--u)*20);line-height:calc(var(--u)*20);font-weight:600;color:#808080">Professor</div>
-<div class="a" style="left:calc(var(--u)*560);top:calc(var(--u)*172.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:500;color:#fff">김승언 교수님</div>
-<div class="a" style="left:calc(var(--u)*971);top:calc(var(--u)*118.2);font-size:calc(var(--u)*20);line-height:calc(var(--u)*20);font-weight:600;color:#808080">Device</div>
-<div class="a" style="left:calc(var(--u)*971);top:calc(var(--u)*170.1);font-size:calc(var(--u)*24);line-height:calc(var(--u)*29);font-weight:600;color:#fff">LG StanbyME ·<br>Mobile web</div>
-<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*421.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*24);font-weight:600;color:#fff">© 2026 Go Seohyun</div>
+<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*116.2);font-size:calc(var(--u)*20);line-height:calc(var(--u)*30.0);font-weight:600;color:#fff">Information</div>
+<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*169.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36.0);font-weight:600;color:#fff">Go seohyun</div>
+<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*229.8);font-size:calc(var(--u)*16);line-height:calc(var(--u)*24.0);font-weight:500;color:#fff">Kaywon University of Art &amp; Design<br>Digital Media Design</div>
+<div class="a" style="left:calc(var(--u)*561);top:calc(var(--u)*113.2);font-size:calc(var(--u)*20);line-height:calc(var(--u)*30.0);font-weight:600;color:#808080">Professor</div>
+<div class="a" style="left:calc(var(--u)*560);top:calc(var(--u)*166.8);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36.0);font-weight:500;color:#fff">김승언 교수님</div>
+<div class="a" style="left:calc(var(--u)*971);top:calc(var(--u)*113.2);font-size:calc(var(--u)*20);line-height:calc(var(--u)*30.0);font-weight:600;color:#808080">Device</div>
+<div class="a" style="left:calc(var(--u)*971);top:calc(var(--u)*166.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36.0);font-weight:600;color:#fff">LG StanbyME ·<br>Mobile web</div>
+<div class="a" style="left:calc(var(--u)*151);top:calc(var(--u)*415.6);font-size:calc(var(--u)*24);line-height:calc(var(--u)*36.0);font-weight:600;color:#fff">© 2026 Go Seohyun</div>
 <button class="a totop" id="toTop" aria-label="맨 위로" style="left:calc(var(--u)*1680);top:calc(var(--u)*360);width:calc(var(--u)*90);height:calc(var(--u)*90)"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2"><path d="M20 36V5M8 17 20 5l12 12"/></svg></button>
 </div></footer>
 
@@ -504,17 +423,42 @@ place(L);
 document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{auto=false;setO(b.dataset.o)});
 setInterval(()=>setO(ori==='land'?'port':'land'),2000);
 
+
+/* ---------- 로고 애니메이션 : 화면에 보일 때마다 재생 ---------- */
+const lg=document.getElementById('logo');
+function lgPlay(){lg.classList.remove("run");void lg.offsetWidth;lg.classList.add("run")}
+if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lgPlay();else lg.classList.remove("run")}),{threshold:.45}).observe(lg)}else lgPlay();
+document.getElementById('lgReplay').onclick=lgPlay;
+
 /* ---------- Main Page : 목업 속 두 화면 제어 ---------- */
 const D=a=>({cmd:'dispatch',actions:a});
-const frames={L:document.getElementById('guiL'),P:document.getElementById('guiP')};
+const frames={L:document.getElementById('guiL'),P:document.getElementById('guiP'),M:document.getElementById('guiM')};
 const init={
   L:[{type:'view',value:'tv'},{type:'orientation',value:'landscape'},{type:'go',screen:'home'}],
   /* 세로 화면은 실사 이미지가 있는 4번째 동작(앉아서 앞으로 숙이기)부터 */
-  P:[{type:'view',value:'tv'},{type:'orientation',value:'portrait'},{type:'start',id:'fullbody'},{type:'next'},{type:'next'},{type:'next'}]
+  P:[{type:'view',value:'tv'},{type:'orientation',value:'portrait'},{type:'start',id:'fullbody'}],
+  /* 모바일 목업: 운동 중 리모컨 화면 */
+  M:[{type:'orientation',value:'landscape'},{type:'start',id:'fullbody'},{type:'view',value:'phone'},{type:'phoneGo',screen:'remote'}]
 };
 function post(k,m){try{frames[k].contentWindow.postMessage(Object.assign({sbm:1},m),'*')}catch(e){}}
-addEventListener('message',e=>{const m=e.data;if(!m||m.sbm!==1||m.type!=='ready')return;
-  for(const k in frames){if(e.source===frames[k].contentWindow)post(k,D(init[k]))}});
+/* 화면이 안 뜨는 환경 대비: 준비 신호(ready) 확인 → 늦으면 한 번 다시 불러오기 → 그래도 안 되면 같은 화면 캡처로 대체 */
+const fb={L:'img/home.jpg',P:'img/portrait.jpg',M:'img/m_remote_screen.jpg'},ok={L:0,P:0,M:0},tries={L:0,P:0,M:0},sent={L:0,P:0,M:0};
+function send(k){if(sent[k])return;sent[k]=1;post(k,D(init[k]))}
+function fallback(k){const box=frames[k].parentNode;if(box.querySelector('img.fb'))return;
+  const im=new Image();im.className='fb';im.alt='';im.src=fb[k];
+  im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';
+  box.appendChild(im);frames[k].style.visibility='hidden'}
+function watch(k){setTimeout(()=>{if(ok[k])return;
+  if(tries[k]<1){tries[k]++;sent[k]=0;frames[k].src=frames[k].getAttribute('src').replace(/[?&]r=\d+/,'')+(frames[k].getAttribute('src').includes('?')?'&':'?')+'r='+Date.now();watch(k)}
+  else fallback(k)},6000)}
+addEventListener('message',e=>{const m=e.data;if(!m||m.sbm!==1)return;
+  for(const k in frames){if(e.source===frames[k].contentWindow){ok[k]=1;
+    const b=frames[k].parentNode.querySelector('img.fb');if(b){b.remove();frames[k].style.visibility=''}
+    if(m.type==='ready')send(k)}}});
+for(const k in frames){
+  frames[k].addEventListener('load',()=>{setTimeout(()=>{try{if(frames[k].contentWindow.__sbm){ok[k]=1;send(k)}}catch(e){}},300)});
+  try{if(frames[k].contentWindow&&frames[k].contentWindow.__sbm){ok[k]=1;send(k)}}catch(e){}
+  watch(k)}
 document.getElementById('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const rb=document.getElementById('resetBtn');if(rb)rb.onclick=()=>{post('L',{cmd:'reset'});setTimeout(()=>post('P',{cmd:'reset'}),300)};
 }
